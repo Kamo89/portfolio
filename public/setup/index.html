@@ -96,14 +96,14 @@ pre{overflow-x:auto;white-space:pre-wrap;word-break:break-word;background:var(--
 <section id="res" class="band" hidden>
   <div class="wrap">
     <h2>Thank you, that's everything</h2>
-    <p style="margin:0">Now send these answers back to me:</p>
+    <p style="margin:0">Last step: send your answers to me.</p>
     <ol>
-      <li>Tap <strong>Copy my answers</strong>.</li>
-      <li>Paste them into your reply to Kamo, on WhatsApp or email (the same chat this form came from).</li>
+      <li>Tap <strong>Send on WhatsApp</strong>. Your answers are already typed in, so just press send.</li>
+      <li>Prefer email? Tap <strong>Copy my answers</strong> and paste them into your reply to Kamo.</li>
     </ol>
     <div class="btns" style="padding-top:0">
-      <button type="button" class="pri" id="cp">Copy my answers</button>
-      <a class="btn sec2" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" class="sec2" id="cp">Copy my answers</button>
     </div>
     <p class="ok" id="ok" aria-live="polite"></p>
     <pre id="out"></pre>
@@ -232,7 +232,7 @@ document.getElementById("go").addEventListener("click", ()=>{
   if(miss.length){ f.querySelector(`[data-id="${miss[0].id}"]`).scrollIntoView({behavior:"smooth",block:"center"}); return; }
   const txt = summary();
   document.getElementById("out").textContent = txt;
-  document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  document.getElementById("wa").href = "https://wa.me/27718100711?text=" + encodeURIComponent(txt);
   const r = document.getElementById("res"); r.hidden = false;
   document.getElementById("ok").textContent = "";
   r.scrollIntoView({behavior:"smooth"});
