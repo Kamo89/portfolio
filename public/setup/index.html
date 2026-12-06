@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Setup Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, zero jargon, a studio walking a client through go-live.
+   IDEA: an intake sheet a good studio hands over at the end of a project.
+   PICTURE: the form itself, one calm column, choices as big tappable pills.
+   COLOUR and TYPE: SitesByKamo pink and black: black header band, hot pink accent, white ground; Manrope.
+   LAYOUT: modest coral header, single 680px column, sticky progress, result panel at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#0b0b0b,#f5f0f3);--mut:light-dark(#5e5359,#b7abb1);--line:light-dark(#eadde4,#2e2a2c);--card:light-dark(#fdf7fa,#1b1a1b);--acc:#ff3e9a;--accInk:#0b0b0b;--sel:light-dark(#0b0b0b,#ff3e9a);--selInk:light-dark(#ffffff,#0b0b0b);--err:light-dark(#c0261b,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:680px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{background:#0b0b0b;color:#ffffff;border-bottom:6px solid var(--acc);padding-bottom:clamp(24px,3vw,40px)}
+.brand{color:var(--acc);font-weight:800;font-size:15px;letter-spacing:-.01em;margin:0 0 18px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance;font-weight:800}
+.lede{margin:0;max-width:56ch;font-size:17px}
+</style>
+<header class="band">
+  <div class="wrap">
+    <p class="brand">SitesByKamo</p>
+    <h1>Let's get your new website live</h1>
+    <p class="lede">This takes about 5 minutes and needs no technical knowledge. If you don't know an answer, pick "Not sure" or "I don't know" and I'll sort it out with you.</p>
+  </div>
+</header>
+
+<style>
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.prog .wrap{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px)}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.pct{font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<div class="prog" aria-hidden="true"><div class="wrap" style="max-width:calc(680px + 10vw)"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0% done</span></div></div>
+
+<style>
+main.band{padding-top:28px}
+.sec{padding:28px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.015em;font-weight:800}
+.sec .d{margin:0 0 6px;color:var(--mut)}
+.q{border:0;margin:0;padding:18px 0 0}
+.q[hidden]{display:none}
+.q>label,.q legend{display:block;font-weight:600;padding:0;margin:0 0 4px}
+.h{font-size:14px;color:var(--mut);margin:0 0 8px}
+.r{color:var(--acc);white-space:nowrap}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px;margin-top:4px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;transition:background .15s,border-color .15s}
+.opt:hover span{border-color:var(--mut)}
+.opt input:checked+span{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.q.err input,.q.err textarea,.q.err .opt span{border-color:var(--err)}
+.q.err::after{content:"Please answer this one";display:block;color:var(--err);font-size:14px;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:28px}
+button,.btn{font:inherit;font-weight:800;font-size:16px;min-height:50px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pri{background:var(--acc);color:var(--accInk)}
+.sec2{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.small{font-size:13px;color:var(--mut);margin:0}
+</style>
+<main class="band">
+  <div class="wrap">
+    <form id="f" novalidate></form>
+    <div class="btns">
+      <button type="button" class="pri" id="go">Finish and get my answers</button>
+      <button type="button" class="sec2" id="clr">Start over</button>
+    </div>
+    <p class="small" style="padding-top:12px">Your answers stay on this device until you send them to me.</p>
+  </div>
+</main>
+
+<style>
+#res{background:var(--card);border-top:1px solid var(--line)}
+#res h2{font-size:28px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
+#res ol{padding-left:1.2em;margin:8px 0 18px}
+#res li{margin:4px 0}
+pre{overflow-x:auto;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow-y:auto}
+.ok{font-size:14px;color:var(--mut);min-height:1.5em}
+</style>
+<section id="res" class="band" hidden>
+  <div class="wrap">
+    <h2>Thank you, that's everything</h2>
+    <p style="margin:0">Now send these answers back to me:</p>
+    <ol>
+      <li>Tap <strong>Copy my answers</strong>.</li>
+      <li>Paste them into your reply to Kamo, on WhatsApp or email (the same chat this form came from).</li>
+    </ol>
+    <div class="btns" style="padding-top:0">
+      <button type="button" class="pri" id="cp">Copy my answers</button>
+      <a class="btn sec2" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+    </div>
+    <p class="ok" id="ok" aria-live="polite"></p>
+    <pre id="out"></pre>
+  </div>
+</section>
+
+<script>
+{
+const NS = ["Not sure", "I don't know"];
+const S = [
+ {t:"About your business", q:[
+  {id:"biz",k:"Business",l:"Business name",type:"text",req:1},
+  {id:"name",k:"Contact",l:"Your name",type:"text",req:1},
+  {id:"role",k:"Role",l:"Your role",type:"text",ph:"e.g. Owner, Marketing manager"},
+  {id:"email",k:"Email",l:"Your email",type:"email",req:1},
+  {id:"phone",k:"Phone",l:"Phone or WhatsApp, with country code",type:"tel",ph:"+44 7700 900123"},
+  {id:"country",k:"Location",l:"Country and city",type:"text"}]},
+ {t:"Your website address", d:"This is the name people type to find you, like yourcompany.com.", q:[
+  {id:"hasDomain",k:"Has a domain",l:"Do you already have a website address?",type:"choice",o:["Yes","No","Not sure"],req:1},
+  {id:"domain",k:"Domain",l:"What is it?",type:"text",ph:"yourcompany.com",if:a=>a.hasDomain==="Yes"},
+  {id:"registrar",k:"Managed at",l:"Where is it paid for or managed?",h:"Check card statements or old invoices for names like these. A guess is fine.",type:"choice",o:["GoDaddy","Namecheap","Cloudflare","Squarespace","Wix","A local company","Our IT person or agency","I don't know"],if:a=>a.hasDomain==="Yes"},
+  {id:"login",k:"Login",l:"Can someone on your team log in to that account?",type:"choice",o:["Yes, I can","Yes, our IT person can","No","Not sure"],if:a=>a.hasDomain==="Yes"},
+  {id:"wantDomain",k:"Wants new domain",l:"Would you like me to buy one for you?",h:"It will be registered in your company's name, so you always own it.",type:"choice",o:["Yes please","No, we'll sort it out"],if:a=>a.hasDomain&&a.hasDomain!=="Yes"},
+  {id:"domainIdeas",k:"Domain ideas",l:"Any names you'd like?",type:"text",ph:"yourcompany.com, yourcompany.co.uk",if:a=>a.hasDomain!=="Yes"&&a.wantDomain==="Yes please"},
+  {id:"existing",k:"Existing site",l:"Is there a website on that address right now?",type:"choice",o:["Yes","No","Not sure"],if:a=>a.hasDomain==="Yes"},
+  {id:"replace",k:"Existing site plan",l:"What should happen to it?",type:"choice",o:["Replace it with the new one","Keep it, add the new one alongside","Not sure, let's talk"],if:a=>a.hasDomain==="Yes"&&a.existing==="Yes"}]},
+ {t:"Company email", d:"Your email and your website usually share the same address. I ask so your email keeps working when the new site goes live.", q:[
+  {id:"emailOnDomain",k:"Email on domain",l:"Do your team's emails end in your website address?",h:"For example name@yourcompany.com, rather than name@gmail.com.",type:"choice",o:["Yes","No","Not sure"],req:1},
+  {id:"emailProvider",k:"Email provider",l:"Where do you open your work email?",type:"choice",o:["Gmail (Google Workspace)","Outlook (Microsoft 365)","Zoho","Something else","I don't know"],if:a=>a.emailOnDomain&&a.emailOnDomain!=="No"}]},
+ {t:"Keeping the site online", d:"Hosting is the service that keeps your website online, all day, every day.", q:[
+  {id:"hosting",k:"Hosting",l:"Who should look after the website once it's live?",type:"choice",o:["Kamo hosts and maintains it (monthly fee)","We'll host it ourselves","Not sure, please recommend"],req:1},
+  {id:"ownHost",k:"Own hosting",l:"Where would you host it?",type:"text",ph:"e.g. our current web host, our IT team decides",if:a=>a.hosting==="We'll host it ourselves"},
+  {id:"it",k:"Has IT contact",l:"Do you have an IT person or agency I can speak to about the technical side?",type:"choice",o:["Yes","No"]},
+  {id:"itContact",k:"IT contact",l:"Their name and email",type:"text",ph:"Sam Lee, sam@agency.com",if:a=>a.it==="Yes"}]},
+ {t:"Finishing touches", q:[
+  {id:"approve",k:"Preview",l:"How do you feel about the website preview?",type:"choice",o:["Happy, ready to go live","Happy, with small changes","Needs bigger changes"],req:1},
+  {id:"changes",k:"Changes wanted",l:"What would you like changed?",type:"textarea",if:a=>a.approve&&a.approve!=="Happy, ready to go live"},
+  {id:"formTo",k:"Contact form goes to",l:"Where should messages from the website's contact form go?",type:"email",ph:"hello@yourcompany.com"},
+  {id:"europe",k:"EU/UK customers",l:"Do you have customers in the EU or UK?",h:"If yes, I'll add the privacy notice and cookie banner those countries require.",type:"choice",o:["Yes","No","Not sure"]},
+  {id:"golive",k:"Go-live",l:"When would you like to go live?",type:"choice",o:["As soon as possible","Within a month","We have a date in mind"]},
+  {id:"date",k:"Go-live date",l:"Which date?",type:"date",if:a=>a.golive==="We have a date in mind"},
+  {id:"notes",k:"Other notes",l:"Anything else I should know?",type:"textarea"}]}
+];
+const Q = S.flatMap(s=>s.q);
+const KEY = "sbk-setup-form";
+const f = document.getElementById("f");
+const esc = v => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const star = q => q.req ? ' <span class="r" aria-hidden="true">*</span>' : '';
+const help = q => q.h ? `<p class="h">${q.h}</p>` : '';
+
+function field(q){
+  if(q.type==="choice") return `<fieldset class="q" data-id="${q.id}"><legend>${q.l}${star(q)}</legend>${help(q)}<div class="opts">${q.o.map(o=>`<label class="opt"><input type="radio" name="${q.id}" value="${esc(o)}"><span>${o}</span></label>`).join('')}</div></fieldset>`;
+  const ctl = q.type==="textarea"
+    ? `<textarea id="f-${q.id}" name="${q.id}"></textarea>`
+    : `<input id="f-${q.id}" name="${q.id}" type="${q.type}" placeholder="${esc(q.ph||'')}" autocomplete="off">`;
+  return `<div class="q" data-id="${q.id}"><label for="f-${q.id}">${q.l}${star(q)}</label>${help(q)}${ctl}</div>`;
+}
+f.innerHTML = S.map((s,i)=>`<section class="sec" data-s="${i}"><h2>${s.t}</h2>${s.d?`<p class="d">${s.d}</p>`:''}${s.q.map(field).join('')}</section>`).join('');
+
+let A = {};
+try { A = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { A = {}; }
+for(const q of Q){
+  const v = A[q.id]; if(v==null) continue;
+  if(q.type==="choice"){ const el=[...f.elements[q.id]].find(r=>r.value===v); if(el) el.checked=true; }
+  else f.elements[q.id].value = v;
+}
+
+const vis = q => !q.if || q.if(A);
+function read(){
+  A = {};
+  for(const q of Q){
+    const el = f.elements[q.id];
+    const v = q.type==="choice" ? ([...el].find(r=>r.checked)||{}).value : el.value.trim();
+    if(v) A[q.id] = v;
+  }
+}
+function update(){
+  read();
+  for(const q of Q){ const w=f.querySelector(`[data-id="${q.id}"]`); w.hidden=!vis(q); if(A[q.id]) w.classList.remove("err"); }
+  S.forEach((s,i)=>{ f.querySelector(`[data-s="${i}"]`).hidden = !s.q.some(vis); });
+  const shown = Q.filter(vis), done = shown.filter(q=>A[q.id]).length;
+  const p = shown.length ? Math.round(done/shown.length*100) : 0;
+  document.getElementById("bar").style.width = p+"%";
+  document.getElementById("pct").textContent = p+"% done";
+  try { localStorage.setItem(KEY, JSON.stringify(A)); } catch(e) {}
+}
+f.addEventListener("input", update);
+f.addEventListener("change", update);
+f.addEventListener("submit", e=>e.preventDefault());
+update();
+
+function setupNotes(){
+  const n = [];
+  if(A.hasDomain==="Yes"){
+    n.push(`Domain: ${A.domain||"(name not given)"}, managed at ${A.registrar||"unknown"}; login: ${A.login||"unknown"}.`);
+    if(/^(No|Not sure)$/.test(A.login||"")) n.push("Client can't log in: send them the exact DNS records to add, or get access through their registrar or IT contact.");
+  } else if(A.wantDomain==="Yes please") n.push(`No domain yet: register one in the client's company name. Ideas: ${A.domainIdeas||"none given"}.`);
+  else n.push("Domain status unclear: confirm on a call.");
+  if(A.existing==="Yes") n.push(`Existing site on the domain. Client wants: ${A.replace||"undecided"}. Note its pages and back it up before switching.`);
+  if(A.emailOnDomain!=="No") n.push(`Email ${A.emailOnDomain==="Yes"?"runs":"may run"} on the domain (${A.emailProvider||"provider unknown"}). Screenshot all DNS records first; change only the website records (A/CNAME), never MX.`);
+  const h = {"Kamo hosts and maintains it (monthly fee)":"Managed hosting by Kamo: set up retainer.","We'll host it ourselves":`Handover to client hosting (${A.ownHost||"location not given"}).`,"Not sure, please recommend":"Hosting undecided: recommend an option."}[A.hosting];
+  if(h) n.push(h);
+  if(A.it==="Yes") n.push(`Technical contact: ${A.itContact||"(details not given)"}.`);
+  if(A.europe && A.europe!=="No") n.push("EU/UK customers possible: add a privacy policy and cookie consent banner.");
+  if(A.approve && A.approve!=="Happy, ready to go live") n.push("Changes requested before launch.");
+  return n;
+}
+function summary(){
+  const L = ["SITESBYKAMO: WEBSITE SETUP ANSWERS", ""];
+  for(const s of S){
+    const rows = s.q.filter(q=>vis(q)&&A[q.id]);
+    if(!rows.length) continue;
+    L.push(s.t.toUpperCase());
+    rows.forEach(q=>L.push(`- ${q.k}: ${A[q.id]}`));
+    L.push("");
+  }
+  L.push("SETUP NOTES");
+  setupNotes().forEach(x=>L.push("- "+x));
+  return L.join("\n");
+}
+
+document.getElementById("go").addEventListener("click", ()=>{
+  update();
+  const miss = Q.filter(q=>q.req&&vis(q)&&!A[q.id]);
+  Q.forEach(q=>f.querySelector(`[data-id="${q.id}"]`).classList.toggle("err", miss.includes(q)));
+  if(miss.length){ f.querySelector(`[data-id="${miss[0].id}"]`).scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const txt = summary();
+  document.getElementById("out").textContent = txt;
+  document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+  const r = document.getElementById("res"); r.hidden = false;
+  document.getElementById("ok").textContent = "";
+  r.scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("cp").addEventListener("click", async ()=>{
+  const ok = document.getElementById("ok");
+  try { await navigator.clipboard.writeText(document.getElementById("out").textContent); ok.textContent = "Copied. Now paste it into your reply to Kamo."; }
+  catch(e){ ok.textContent = "Couldn't copy automatically. Select the text below and copy it."; }
+});
+document.getElementById("clr").addEventListener("click", ()=>{
+  f.reset(); try { localStorage.removeItem(KEY); } catch(e) {}
+  document.getElementById("res").hidden = true; update();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+}
+</script>
+</body>
+</html>
