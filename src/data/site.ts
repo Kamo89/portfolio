@@ -173,10 +173,10 @@ export const projectTypes = [
 ];
 
 export const budgetRanges = [
-  "Under R5 000",
-  "R5 000 – R15 000",
-  "R15 000 – R40 000",
-  "R40 000+",
+  "Under R2 000",
+  "R2 000 – R5 000",
+  "R5 000 – R8 000",
+  "R8 000+",
   "Prefer to discuss",
 ];
 
@@ -215,9 +215,9 @@ export interface PricingTier {
 
 export const pricingTiers: PricingTier[] = [
   {
-    name: "Basic Website",
-    range: "R1,000 – R2,000",
-    features: ["1–3 pages", "Mobile responsive", "Simple & clean design", "WhatsApp integration", "Basic SEO setup"],
+    name: "Small Business Website",
+    range: "R2,000",
+    features: ["December special: R1,500, pay once you're happy", "Live within a week", "Mobile-first design", "WhatsApp booking button", "Free hosting and SSL", ".co.za domain +R500"],
   },
   {
     name: "Business Website",

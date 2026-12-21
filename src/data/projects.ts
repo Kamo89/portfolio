@@ -1,4 +1,5 @@
 import { projectAssets } from "@/data/assets";
+import { conceptProjects } from "@/data/concepts";
 
 export type ProjectStatus =
   | "LIVE"
@@ -317,6 +318,7 @@ export const projects: Project[] = [
     imageAlt:
       "WanPuck Upholstery V2 redesigned website with modern layout and gallery",
   },
+  ...conceptProjects,
 ];
 
 export function getProject(slug: string): Project | undefined {

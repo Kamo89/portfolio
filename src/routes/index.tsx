@@ -38,14 +38,15 @@ export const Route = createFileRoute("/")({
 
 const homeFeatured = [
   "extreme-ethics",
+  "mopane-ridge",
+  "gearvane",
+  "lacquerbloom",
+  "copperline",
   "wanpuck-v2",
-  "auralink",
-  "sole-society",
-  "venta",
-  "empty",
-  "petpal",
-  "wanpuck-v1",
-  "private-location",
+  "plaitora",
+  "old-kestrel",
+  "fynbloom",
+  "keelstone",
 ];
 
 const LAYOUT = [
